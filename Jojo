@@ -1,0 +1,2483 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="دانشنامه تعاملی شاهنشاهی ساسانی؛ تاریخ، دولت، دین، اقتصاد، سپاه، هنر، معماری و شاهان">
+  <meta name="theme-color" content="#17130f">
+
+  <title>ایرانشهر — دانشنامه تعاملی شاهنشاهی ساسانی</title>
+
+  <style>
+    /* =========================
+       Design tokens
+    ========================== */
+    :root {
+      color-scheme: dark;
+      --bg: #130f0c;
+      --bg-soft: #19130f;
+      --surface: #211912;
+      --surface-2: #2a2017;
+      --surface-3: #33271b;
+      --text: #f3ead9;
+      --muted: #b9aa91;
+      --faint: #897a65;
+      --gold: #d7a858;
+      --gold-2: #f0cc84;
+      --red: #a74636;
+      --green: #819871;
+      --line: rgba(218, 177, 105, .2);
+      --line-strong: rgba(218, 177, 105, .42);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --container: 1180px;
+      --header-height: 72px;
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg: #eee5d4;
+      --bg-soft: #e7dcc9;
+      --surface: #f7f0e4;
+      --surface-2: #fffaf1;
+      --surface-3: #e1d2ba;
+      --text: #292016;
+      --muted: #655948;
+      --faint: #81725d;
+      --gold: #8c5e1d;
+      --gold-2: #6f4610;
+      --red: #92392d;
+      --green: #536d4d;
+      --line: rgba(86, 59, 25, .17);
+      --line-strong: rgba(86, 59, 25, .38);
+      --shadow: 0 24px 70px rgba(64, 45, 22, .13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 20px);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 4%, rgba(174, 112, 40, .12), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      line-height: 1.95;
+    }
+
+    body.menu-open,
+    body.dialog-open {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: var(--gold-2);
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.45;
+    }
+
+    section {
+      scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    ::selection {
+      color: #17110b;
+      background: var(--gold-2);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 1000;
+      top: 12px;
+      right: 12px;
+      padding: 10px 16px;
+      color: #19120a;
+      background: var(--gold-2);
+      border-radius: 10px;
+      transform: translateY(-150%);
+      transition: transform .2s;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* =========================
+       Reading progress
+    ========================== */
+    .progress {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold-2));
+    }
+
+    /* =========================
+       Header
+    ========================== */
+    .site-header {
+      position: fixed;
+      z-index: 90;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-height);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      color: #21160b;
+      background: var(--gold);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      box-shadow: 0 0 0 5px rgba(215, 168, 88, .1);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 400;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-inline-start: auto;
+    }
+
+    .site-nav a {
+      padding: 8px 10px;
+      color: var(--muted);
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: .83rem;
+      transition: color .2s, background .2s;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.active {
+      color: var(--gold-2);
+      background: rgba(215, 168, 88, .08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-button,
+    .menu-button {
+      display: grid;
+      place-items: center;
+      min-width: 42px;
+      height: 42px;
+      padding: 0 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    /* =========================
+       Hero
+    ========================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding-block: calc(var(--header-height) + 70px) 70px;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(19, 15, 12, .08), var(--bg) 72%),
+        radial-gradient(circle at 18% 40%, rgba(167, 70, 54, .25), transparent 24rem),
+        radial-gradient(circle at 78% 20%, rgba(215, 168, 88, .18), transparent 30rem);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      opacity: .12;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      align-items: center;
+      gap: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-2);
+      font-size: .88rem;
+      letter-spacing: .02em;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 18px 0 20px;
+      font-size: clamp(3.4rem, 9vw, 8rem);
+      letter-spacing: -.06em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      font-size: .32em;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      color: #21160b;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(215, 168, 88, .18);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--line-strong);
+    }
+
+    .hero-seal {
+      position: relative;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      box-shadow:
+        inset 0 0 0 16px rgba(215, 168, 88, .025),
+        var(--shadow);
+    }
+
+    .hero-seal::before,
+    .hero-seal::after {
+      position: absolute;
+      content: "";
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .hero-seal::before {
+      inset: 11%;
+    }
+
+    .hero-seal::after {
+      inset: 23%;
+    }
+
+    .seal-core {
+      text-align: center;
+    }
+
+    .seal-core strong {
+      display: block;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      line-height: 1;
+    }
+
+    .seal-core span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 70px;
+      overflow: hidden;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .stat {
+      min-height: 132px;
+      padding: 24px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+
+    .stat b {
+      display: block;
+      color: var(--gold-2);
+      font-size: 1.5rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    /* =========================
+       Generic sections
+    ========================== */
+    .content-section {
+      padding-block: 110px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, .75fr) minmax(300px, 1.25fr);
+      gap: 70px;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      margin: 10px 0;
+      font-size: clamp(2.1rem, 5vw, 4rem);
+    }
+
+    .section-heading p {
+      align-self: end;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .info-card {
+      position: relative;
+      min-height: 245px;
+      padding: 28px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: transform .25s, border-color .25s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+    }
+
+    .info-card::after {
+      position: absolute;
+      left: -20px;
+      bottom: -55px;
+      width: 130px;
+      height: 130px;
+      content: "";
+      background: radial-gradient(circle, rgba(215, 168, 88, .11), transparent 70%);
+    }
+
+    .card-number {
+      color: var(--faint);
+      font-family: Georgia, serif;
+      font-size: .82rem;
+    }
+
+    .info-card h3 {
+      margin: 25px 0 12px;
+      color: var(--gold-2);
+      font-size: 1.18rem;
+    }
+
+    .info-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 20px 22px;
+      color: var(--muted);
+      background: rgba(167, 70, 54, .08);
+      border: 1px solid rgba(167, 70, 54, .25);
+      border-right: 4px solid var(--red);
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================
+       Timeline
+    ========================== */
+    .era-timeline {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+
+    .era {
+      display: grid;
+      grid-template-columns: 165px 34px minmax(0, 1fr);
+      gap: 20px;
+      min-height: 155px;
+    }
+
+    .era-date {
+      color: var(--gold-2);
+      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+
+    .era-line {
+      position: relative;
+    }
+
+    .era-line::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 50%;
+      width: 1px;
+      content: "";
+      background: var(--line-strong);
+    }
+
+    .era-line::after {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 7px);
+      width: 13px;
+      height: 13px;
+      content: "";
+      background: var(--gold);
+      border: 5px solid var(--bg);
+      border-radius: 50%;
+      box-sizing: content-box;
+    }
+
+    .era h3 {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .era p {
+      color: var(--muted);
+    }
+
+    /* =========================
+       Kings explorer
+    ========================== */
+    .kings-panel {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) 220px auto;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .field::placeholder {
+      color: var(--faint);
+    }
+
+    .results-count {
+      display: grid;
+      place-items: center;
+      min-width: 110px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .king-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .king-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 22px;
+      color: var(--text);
+      text-align: right;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .king-card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-2);
+      border-color: var(--gold);
+    }
+
+    .king-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .king-index {
+      color: var(--faint);
+      font-family: Georgia, serif;
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 4px 9px;
+      color: var(--gold-2);
+      background: rgba(215, 168, 88, .08);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: .7rem;
+    }
+
+    .badge.claimant {
+      color: #e49b8d;
+      background: rgba(167, 70, 54, .1);
+      border-color: rgba(167, 70, 54, .28);
+    }
+
+    .badge.queen {
+      color: #b9d2a7;
+      background: rgba(129, 152, 113, .1);
+      border-color: rgba(129, 152, 113, .3);
+    }
+
+    .king-card h3 {
+      margin: 24px 0 3px;
+      font-size: 1.1rem;
+    }
+
+    .king-reign {
+      color: var(--gold-2);
+      font-size: .82rem;
+    }
+
+    .king-card p {
+      margin: 15px 0 22px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .king-more {
+      margin-top: auto;
+      color: var(--gold);
+      font-size: .82rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 50px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    /* =========================
+       Dialog
+    ========================== */
+    .king-dialog {
+      width: min(760px, calc(100% - 28px));
+      max-height: min(820px, calc(100svh - 28px));
+      padding: 0;
+      overflow: auto;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .king-dialog::backdrop {
+      background: rgba(8, 6, 4, .74);
+      backdrop-filter: blur(8px);
+    }
+
+    .dialog-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 24px;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(15px);
+    }
+
+    .dialog-close {
+      width: 42px;
+      height: 42px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dialog-body {
+      padding: 34px;
+    }
+
+    .dialog-body h2 {
+      margin: 10px 0 4px;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+    }
+
+    .dialog-reign {
+      color: var(--gold-2);
+    }
+
+    .dialog-summary {
+      margin-block: 28px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .detail-block {
+      margin-top: 24px;
+      padding: 22px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .detail-block h3 {
+      color: var(--gold-2);
+    }
+
+    .detail-block li {
+      margin-block: 9px;
+      color: var(--muted);
+    }
+
+    /* =========================
+       Sources and footer
+    ========================== */
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sources-list a {
+      display: block;
+      height: 100%;
+      padding: 20px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      text-decoration: none;
+    }
+
+    .sources-list a:hover {
+      border-color: var(--gold);
+    }
+
+    .sources-list small {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 45px;
+      color: var(--faint);
+      border-top: 1px solid var(--line);
+      font-size: .84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    /* =========================
+       Responsive
+    ========================== */
+    @media (max-width: 1050px) {
+      .site-nav {
+        position: fixed;
+        top: var(--header-height);
+        right: 16px;
+        left: 16px;
+        display: none;
+        max-height: calc(100svh - var(--header-height) - 28px);
+        padding: 16px;
+        overflow: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .site-nav.open {
+        display: grid;
+      }
+
+      .site-nav a {
+        padding: 12px;
+      }
+
+      .menu-button {
+        display: grid;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-seal {
+        width: min(430px, 78vw);
+        margin-inline: auto;
+      }
+
+      .king-list,
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --header-height: 64px;
+      }
+
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .hero {
+        padding-top: calc(var(--header-height) + 55px);
+      }
+
+      .hero h1 {
+        font-size: clamp(3.2rem, 20vw, 5rem);
+      }
+
+      .stats,
+      .grid-2,
+      .grid-3,
+      .section-heading,
+      .king-list,
+      .sources-list {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 1px;
+      }
+
+      .section-heading {
+        gap: 15px;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .results-count {
+        justify-content: start;
+      }
+
+      .era {
+        grid-template-columns: 1fr 25px;
+        gap: 12px;
+      }
+
+      .era-date {
+        grid-column: 1;
+      }
+
+      .era-line {
+        grid-column: 2;
+        grid-row: 1 / 3;
+      }
+
+      .era-content {
+        grid-column: 1;
+      }
+
+      .dialog-body {
+        padding: 24px 20px;
+      }
+
+      .footer-inner {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand {
+        font-size: .9rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .header-inner {
+        gap: 10px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .content-section {
+        padding-block: 80px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .progress,
+      .hero-actions,
+      .filters,
+      .king-more {
+        display: none !important;
+      }
+
+      body {
+        color: #111;
+        background: #fff;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .content-section {
+        padding-block: 35px;
+        break-inside: avoid;
+      }
+
+      .info-card,
+      .king-card,
+      .sources-list a {
+        color: #111;
+        background: #fff;
+        border-color: #bbb;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="ایرانشهر، بازگشت به صفحه نخست">
+        <span class="brand-mark">𐭮</span>
+        <span>
+          ایرانشهر
+          <small>دانشنامه ساسانیان</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="ناوبری اصلی">
+        <a href="#overview">نمای کلی</a>
+        <a href="#state">دولت</a>
+        <a href="#religion">دین</a>
+        <a href="#economy">اقتصاد</a>
+        <a href="#army">سپاه</a>
+        <a href="#art">هنر</a>
+        <a href="#chronology">گاه‌شمار</a>
+        <a href="#kings">شاهان</a>
+        <a href="#sources">منابع</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="themeButton"
+                type="button" aria-label="تغییر پوسته">☀</button>
+
+        <button class="menu-button" id="menuButton"
+                type="button" aria-controls="siteNav"
+                aria-expanded="false" aria-label="باز کردن منو">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <span class="eyebrow">۲۲۴ تا ۶۵۱ میلادی</span>
+            <h1>
+              ایرانشهر
+              <span>شاهنشاهی و تمدن ساسانی</span>
+            </h1>
+
+            <p class="hero-lead">
+              روایتی پژوهش‌محور از واپسین شاهنشاهی بزرگ ایران پیش از اسلام؛
+              از ساختار قدرت و تنوع دینی تا اقتصاد، سپاه، شهرها، هنر،
+              معماری و زندگی فرمانروایان.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button" href="#kings">کاوش شاهان</a>
+              <a class="button secondary" href="#overview">آغاز مطالعه</a>
+            </div>
+          </div>
+
+          <div class="hero-seal" aria-hidden="true">
+            <div class="seal-core">
+              <strong>۴۲۷</strong>
+              <span>سال تاریخ سیاسی</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <b>۲۲۴–۶۵۱</b>
+            <span>از پیروزی اردشیر تا مرگ یزدگرد سوم</span>
+          </div>
+          <div class="stat">
+            <b>۳۳ مدخل</b>
+            <span>شاه، ملکه و مدعی در گاه‌نگاری این وب‌سایت</span>
+          </div>
+          <div class="stat">
+            <b>تیسفون</b>
+            <span>مهم‌ترین مرکز سیاسی و درباری در بین‌النهرین</span>
+          </div>
+          <div class="stat">
+            <b>درهم نقره</b>
+            <span>پایه اصلی نظام پولی ساسانی</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="content-section" id="overview">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">نمای کلی</span>
+            <h2>چهار سده دگرگونی</h2>
+          </div>
+          <p>
+            ساسانیان یک نظام ثابت و بدون تغییر نبودند. پادشاهی، سازمان
+            نظامی، ساختار مالی و سیاست دینی آنان در واکنش به رقابت با روم،
+            فشار قدرت‌های آسیای مرکزی و کشمکش میان دربار و خاندان‌های بزرگ
+            چند بار دگرگون شد.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="info-card">
+            <span class="card-number">۰۱</span>
+            <h3>پیدایش ایرانشهر</h3>
+            <p>
+              اردشیر بابکان پس از شکست اردوان در هرمزدگان، دولت تازه‌ای
+              پدید آورد. عنوان «شاهنشاه ایران» و مفهوم ایرانشهر به عناصر
+              اساسی مشروعیت دودمان تبدیل شدند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">۰۲</span>
+            <h3>رقابت با روم</h3>
+            <p>
+              جنگ و دیپلماسی با روم و سپس بیزانس، از زمان اردشیر و شاپور
+              یکم تا خسرو پرویز، سیاست خارجی، مالیات، استحکامات و سازمان
+              سپاه را شکل داد.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">۰۳</span>
+            <h3>مرزهای شرقی</h3>
+            <p>
+              کوشانیان، کیداریان، هپتالیان و ترکان بازیگران اصلی شرق بودند.
+              شکست پیروز از هپتالیان و اتحاد خسرو یکم با ترکان دو نقطه
+              تعیین‌کننده در تاریخ مرزهای شرقی‌اند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">۰۴</span>
+            <h3>جامعه چنددینی</h3>
+            <p>
+              زرتشتیان، مسیحیان، یهودیان، مانویان و پیروان سنت‌های محلی
+              در قلمرو ساسانی زندگی می‌کردند. سیاست حکومت در قبال این
+              گروه‌ها در دوره‌های مختلف یکسان نبود.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">۰۵</span>
+            <h3>شبکه شهرها</h3>
+            <p>
+              شهرهایی مانند تیسفون، اردشیرخُرّه، بیشاپور، گندی‌شاپور،
+              نیشابور و مرو مراکز اداری، نظامی، تولیدی و تجاری بودند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">۰۶</span>
+            <h3>میراث تاریخی</h3>
+            <p>
+              الگوهای دیوانی، مالی، آیین درباری، هنر رسمی، معماری گنبددار
+              و سنت سیاسی ساسانی پس از فتح در جهان اسلامی نیز ادامه یافت.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- State -->
+    <section class="content-section" id="state">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">قدرت و جامعه</span>
+            <h2>دولت و دیوان‌سالاری</h2>
+          </div>
+          <p>
+            حکومت ساسانی گرایش به تمرکز داشت، اما قدرت شاه هرگز جدا از
+            خاندان‌های بزرگ، دیوانیان، فرماندهان، روحانیان و نخبگان
+            محلی عمل نمی‌کرد.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="info-card">
+            <span class="card-number">شاهنشاه</span>
+            <h3>فرمانروایی و مشروعیت</h3>
+            <p>
+              شاه در رأس نظام قرار داشت و خود را برخوردار از فرّه و تأیید
+              ایزدی معرفی می‌کرد. تاج‌های متمایز، سکه‌ها، کتیبه‌ها و
+              نقش‌برجسته‌ها رسانه‌های اصلی نمایش مشروعیت بودند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">نخبگان</span>
+            <h3>خاندان‌های بزرگ</h3>
+            <p>
+              خاندان‌هایی چون سورن، کارن و مهران در فرماندهی سپاه،
+              اداره مناطق و تعیین جانشینان سلطنتی نقش داشتند. بحران‌های
+              جانشینی نشان می‌دهد سلطنت مطلق و بی‌رقیب نبود.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">دیوان</span>
+            <h3>دبیران و مأموران مالی</h3>
+            <p>
+              دبیران، حسابداران، قضات و مأمورانی مانند آمارگرها اداره
+              مالی و مکاتبات را پیش می‌بردند. داده‌های مهرشناختی بخشی از
+              شبکه اداری استان‌ها و نواحی را روشن کرده‌اند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">اصلاحات</span>
+            <h3>از قباد تا خسرو یکم</h3>
+            <p>
+              ارزیابی زمین، اصلاح مالیات، تقویت درآمد منظم، تغییر در
+              سازمان سپاه و ایجاد چهار فرماندهی منطقه‌ای از مهم‌ترین
+              اصلاحات منسوب به این دوره‌اند.
+            </p>
+          </article>
+        </div>
+
+        <aside class="note">
+          اصطلاح «دولت متمرکز» نباید به معنای کنترل کامل حکومت بر تمام
+          زمین‌ها و فعالیت‌های اقتصادی فهمیده شود؛ املاک اشرافی،
+          نهادهای دینی و قدرت‌های محلی همچنان اهمیت داشتند.
+        </aside>
+      </div>
+    </section>
+
+    <!-- Religion -->
+    <section class="content-section" id="religion">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">دین و جامعه</span>
+            <h2>ایمان، نهاد و سیاست</h2>
+          </div>
+          <p>
+            پیوند شاهنشاهی با سنت مزدیسنا عمیق بود، اما چگونگی سازمان‌یافتن
+            نهاد زرتشتی و میزان دخالت حکومت در دین، در سراسر چهار سده
+            ثابت نماند.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="info-card">
+            <span class="card-number">مزدیسنا</span>
+            <h3>زرتشتی‌گری</h3>
+            <p>
+              آتشکده‌ها، موبدان و بنیادهای دینی جایگاهی مهم داشتند.
+              کرتیر در سده سوم نمونه‌ای استثنایی از روحانی پرنفوذ بود.
+              تثبیت سازمان دینی فرایندی تدریجی تلقی می‌شود.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">مسیحیت</span>
+            <h3>کلیسای ایران</h3>
+            <p>
+              مسیحیت از آغاز دوره ساسانی حضور داشت. شورای ۴۱۰ میلادی در
+              تیسفون با اجازه یزدگرد یکم برگزار شد و به سازمان‌یافتن
+              کلیسای ایران کمک کرد.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">مانویت</span>
+            <h3>مانی و دین جهانی</h3>
+            <p>
+              مانی در دوره شاپور یکم امکان تبلیغ یافت، اما در زمان
+              بهرام یکم بازداشت شد و درگذشت یا اعدام شد. جوامع مانوی
+              بعدها در بخش‌های بزرگی از آسیا گسترش یافتند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">یهودیت</span>
+            <h3>جوامع یهودی</h3>
+            <p>
+              بین‌النهرین ساسانی یکی از مراکز مهم زندگی و دانش یهودی بود.
+              حوزه‌های علمی بابلی و شکل‌گیری تلمود بابلی در همین محیط
+              تاریخی اهمیت ویژه دارند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">ارمنستان</span>
+            <h3>دین و سیاست مرزی</h3>
+            <p>
+              اختلاف مذهبی در ارمنستان با رقابت ایران و روم پیوند داشت.
+              نبرد آوارایر در ۴۵۱ و پیمان نوارساک در ۴۸۴ از رویدادهای
+              شاخص این روند بودند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">احتیاط تاریخی</span>
+            <h3>یک سیاست ثابت وجود نداشت</h3>
+            <p>
+              دوره‌های مدارا و فشار مذهبی در کنار هم دیده می‌شوند.
+              جنگ خارجی، رفتار جوامع محلی و توازن قدرت دربار و موبدان
+              بر سیاست دینی اثر می‌گذاشت.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Economy -->
+    <section class="content-section" id="economy">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">اقتصاد</span>
+            <h2>زمین، مالیات و تجارت</h2>
+          </div>
+          <p>
+            پایه اقتصاد بر کشاورزی قرار داشت، اما شهرها، صنایع دستی،
+            تجارت منطقه‌ای، راه‌های زمینی و دریایی و سکه نقره نیز
+            نقشی اساسی ایفا می‌کردند.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="info-card">
+            <span class="card-number">کشاورزی</span>
+            <h3>آب و زمین</h3>
+            <p>
+              کانال‌ها، قنات‌ها، سدپل‌ها و شبکه‌های آبیاری تولید غلات،
+              خرما، انگور، حبوبات و مواد اولیه صنایع نساجی را پشتیبانی
+              می‌کردند. مالکیت زمین میان تاج، اشراف و دیگر مالکان تقسیم بود.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">مالیات</span>
+            <h3>اصلاح مالی خسرو یکم</h3>
+            <p>
+              مساحی زمین و شمارش برخی درختان از دوره قباد آغاز و در دوره
+              خسرو تکمیل شد. مالیات زمین بر مساحت و کیفیت زمین استوار شد
+              و پرداخت می‌توانست نقدی، جنسی یا به صورت بیگاری باشد.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">پول</span>
+            <h3>درهم ساسانی</h3>
+            <p>
+              درهم نقره با وزن نظری نزدیک به چهار گرم، اصلی‌ترین واحد
+              پولی بود. نام ضرابخانه و سال سلطنت روی بسیاری از سکه‌های
+              متأخر، منبعی مهم برای بازسازی تاریخ اداری است.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">بازرگانی</span>
+            <h3>از مدیترانه تا چین</h3>
+            <p>
+              مسیرهای زمینی به آسیای مرکزی و مسیرهای دریایی خلیج فارس
+              ایران را به هند، شرق آفریقا و چین پیوند می‌دادند. تجارت
+              غالباً در دست خانواده‌ها، انجمن‌ها و شراکت‌های بازرگانی بود.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Army -->
+    <section class="content-section" id="army">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">نیروی نظامی</span>
+            <h2>سپاه و مرزها</h2>
+          </div>
+          <p>
+            ارتش ساسانی مجموعه‌ای از نیروهای وابسته به تاج، خاندان‌های
+            اشرافی، فرماندهان منطقه‌ای، پادگان‌ها، سواره‌نظام و نیروهای
+            کمکی بود؛ نه یک ارتش یکپارچه به معنای مدرن.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="info-card">
+            <span class="card-number">اسواران</span>
+            <h3>سواره‌نظام زره‌پوش</h3>
+            <p>
+              اسواران اشرافی، سواره‌کمانداران و سواران سنگین‌اسلحه از
+              مهم‌ترین اجزای سپاه بودند. تجهیزات و شیوه نبرد در طول
+              دوره تغییر کرد.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">چهار کُست</span>
+            <h3>چهار سپهبد</h3>
+            <p>
+              مهرهای اداری سده ششم وجود سپهبدان شرق، جنوب، غرب و
+              آذربادگان را تأیید می‌کنند. این تقسیم‌بندی احتمالاً در
+              اصلاحات قباد و خسرو یکم تثبیت شد.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">مرزبانی</span>
+            <h3>دژها و دیوارها</h3>
+            <p>
+              دیوار گرگان، استحکامات دربند، شهرهای پادگانی و شبکه دژهای
+              مرزی برای دفاع از قفقاز، بین‌النهرین و شمال‌شرق به‌کار می‌رفتند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">مهندسی</span>
+            <h3>محاصره و پشتیبانی</h3>
+            <p>
+              دژکوب، ابزارهای پرتابی، برج‌های محاصره، پل‌سازی و سامانه‌های
+              تدارکاتی در جنگ‌های طولانی با شهرهای مستحکم روم اهمیت داشتند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">فیل‌ها</span>
+            <h3>نیروی ویژه</h3>
+            <p>
+              فیل‌های جنگی در برخی عملیات، به‌خصوص در جبهه‌های غربی،
+              برای ایجاد فشار روانی و شکستن آرایش دشمن استفاده می‌شدند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">هزینه</span>
+            <h3>جنگ و خزانه</h3>
+            <p>
+              تولید بیشتر سکه در دوره‌های جنگی با پرداخت سپاه مرتبط بود.
+              جنگ ۶۰۲ تا ۶۲۸ با بیزانس منابع انسانی و مالی دولت را
+              به‌شدت فرسوده کرد.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art -->
+    <section class="content-section" id="art">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">فرهنگ مادی</span>
+            <h2>هنر، معماری و شهر</h2>
+          </div>
+          <p>
+            هنر ساسانی هم ابزار نمایش قدرت بود و هم زبانی بصری که در
+            غرب آسیا، آسیای مرکزی، قفقاز، چین و سپس هنر دوره اسلامی
+            بازتاب یافت.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="info-card">
+            <span class="card-number">طاق و گنبد</span>
+            <h3>ایوان و فیل‌پوش</h3>
+            <p>
+              ایوان طاق‌دار و گنبد بر فضای چهارگوش با کمک فیل‌پوش،
+              از مشخصه‌های مهم معماری ساسانی بود. کاخ اردشیر و
+              طاق کسری نمونه‌های برجسته‌اند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">شهرسازی</span>
+            <h3>اردشیرخُرّه و بیشاپور</h3>
+            <p>
+              اردشیرخُرّه طرحی مدور و شعاعی داشت، درحالی‌که بیشاپور
+              از شبکه‌ای منظم‌تر بهره می‌برد. بنیاد یا بازنام‌گذاری شهرها
+              وسیله‌ای برای کنترل اداری و اقتصادی بود.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">سنگ</span>
+            <h3>نقش‌برجسته‌های شاهی</h3>
+            <p>
+              تاج‌گذاری، پیروزی، شکار و حضور ایزدان در نقش رستم،
+              نقش رجب، فیروزآباد، بیشاپور و طاق‌بستان بازنمایی شده‌اند.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-number">نقره و پارچه</span>
+            <h3>هنر درباری</h3>
+            <p>
+              ظروف سیمین با صحنه شکار شاهانه، مهرها، گچ‌بری‌ها و
+              منسوجات نقش‌دار از شناخته‌شده‌ترین تولیدات‌اند؛ با این حال
+              منشأ برخی اشیای منسوب به ساسانیان قطعی نیست.
+            </p>
+          </article>
+        </div>
+
+        <aside class="note">
+          «منظر باستان‌شناسی ساسانی منطقه فارس» شامل هشت محوطه در
+          فیروزآباد، بیشاپور و سروستان است و در فهرست میراث جهانی
+          یونسکو ثبت شده است.
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chronology -->
+    <section class="content-section" id="chronology">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">گاه‌شمار</span>
+            <h2>نقاط عطف تاریخی</h2>
+          </div>
+          <p>
+            این گاه‌شمار بر رویدادهایی تمرکز دارد که مسیر سیاسی،
+            نظامی و نهادی شاهنشاهی را تغییر دادند.
+          </p>
+        </div>
+
+        <div class="era-timeline">
+          <article class="era">
+            <div class="era-date">۲۲۴ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>نبرد هرمزدگان</h3>
+              <p>اردشیر بابکان اردوان را شکست داد و راه تشکیل دولت تازه هموار شد.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۲۶۰ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>اسارت والرین</h3>
+              <p>شاپور یکم امپراتور روم را در نزدیکی ادسا اسیر کرد.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۳۶۳ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>لشکرکشی ژولیانوس</h3>
+              <p>مرگ ژولیانوس و صلح با ژوویان جایگاه شاپور دوم را تقویت کرد.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۴۱۰ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>شورای تیسفون</h3>
+              <p>کلیسای ایران با حمایت یزدگرد یکم سازمان رسمی‌تری پیدا کرد.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۴۸۴ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>شکست پیروز</h3>
+              <p>کشته‌شدن پیروز در نبرد با هپتالیان بحران بزرگی ایجاد کرد.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">سده ششم</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>اصلاحات قباد و خسرو</h3>
+              <p>مالیات، دیوان و فرماندهی نظامی بازسازمان‌دهی شدند.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۶۰۲–۶۲۸</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>آخرین جنگ بزرگ با بیزانس</h3>
+              <p>فتوحات گسترده با ضدحمله هراکلیوس و بحران داخلی پایان یافت.</p>
+            </div>
+          </article>
+
+          <article class="era">
+            <div class="era-date">۶۵۱ میلادی</div>
+            <div class="era-line"></div>
+            <div class="era-content">
+              <h3>مرگ یزدگرد سوم</h3>
+              <p>با مرگ او دودمان ساسانی پایان یافت، ولی میراث آن ادامه پیدا کرد.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kings -->
+    <section class="content-section" id="kings">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">فرمانروایان</span>
+            <h2>شاهان و مدعیان</h2>
+          </div>
+          <p>
+            ترتیب و تاریخ برخی فرمانروایان بحران ۶۲۸ تا ۶۳۲ در منابع
+            تاریخی و سکه‌شناختی یکسان نیست. مدخل‌های مربوط به مدعیان
+            با برچسب جداگانه مشخص شده‌اند.
+          </p>
+        </div>
+
+        <div class="kings-panel">
+          <div class="filters">
+            <label>
+              <span hidden>جست‌وجوی شاهان</span>
+              <input class="field" id="kingSearch" type="search"
+                     placeholder="جست‌وجو؛ مثلاً شاپور، خسرو یا بوران">
+            </label>
+
+            <label>
+              <span hidden>نوع فرمانروا</span>
+              <select class="field" id="kingFilter">
+                <option value="all">همه مدخل‌ها</option>
+                <option value="king">شاهان دودمانی</option>
+                <option value="claimant">مدعیان و فرمانروایان رقیب</option>
+                <option value="queen">ملکه‌ها</option>
+              </select>
+            </label>
+
+            <div class="results-count" id="resultsCount" aria-live="polite"></div>
+          </div>
+
+          <div class="king-list" id="kingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="content-section" id="sources">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">کتاب‌شناسی</span>
+            <h2>منابع منتخب</h2>
+          </div>
+          <p>
+            برای ادعاهای تاریخی باید میان کتیبه‌ها، سکه‌ها، آثار
+            باستان‌شناختی، منابع رومی، سریانی، ارمنی، پهلوی و روایت‌های
+            اسلامی متأخر تمایز گذاشت.
+          </p>
+        </div>
+
+        <ul class="sources-list">
+          <li>
+            <a href="https://www.iranicaonline.org/articles/sasanian-dynasty/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Sasanian Dynasty
+              <small>تاریخ سیاسی و گاه‌شماری دودمان</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/kingship/kingship-iv-in-sasanian-iran/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Kingship in Sasanian Iran
+              <small>شاهنشاهی، مشروعیت و دگرگونی ایدئولوژی سلطنت</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/economy-iv/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Economy iv
+              <small>کشاورزی، تولید، مالکیت و تجارت</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/fiscal-system-ii-sasanian/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Fiscal System
+              <small>مالیات زمین، مالیات سرانه و اصلاحات خسرو یکم</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/commerce-iii/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Commerce
+              <small>بازرگانی داخلی و بین‌المللی</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/spahbed/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Spāhbed
+              <small>شواهد مهرشناختی چهار سپهبد</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/christianity-i/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Christianity
+              <small>مسیحیت در ایران پیش از اسلام</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/architecture-iii/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Sasanian Architecture
+              <small>ایوان، گنبد، فیل‌پوش، شهر و استحکامات</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.iranicaonline.org/articles/art-in-iran-v-sasanian/"
+               target="_blank" rel="noopener">
+              Encyclopaedia Iranica — Sasanian Art
+              <small>سنگ‌نگاره، ظروف سیمین، مهر، پارچه و گچ‌بری</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://whc.unesco.org/en/list/1568/"
+               target="_blank" rel="noopener">
+              UNESCO — Sassanid Archaeological Landscape of Fars
+              <small>محوطه‌های ثبت‌شده فیروزآباد، بیشاپور و سروستان</small>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.metmuseum.org/essays/the-sasanian-empire-224-651-a-d"
+               target="_blank" rel="noopener">
+              The Metropolitan Museum of Art — Sasanian Empire
+              <small>مرور تاریخ و هنر ساسانی</small>
+            </a>
+          </li>
+        </ul>
+
+        <aside class="note">
+          ادعای «جمع‌آوری اطلاعات از تمام منابع اینترنت» از نظر علمی
+          قابل تضمین نیست. این نسخه به‌جای انباشت مطالب نامعتبر، بر منابع
+          دانشگاهی، دانشنامه‌ای، موزه‌ای و باستان‌شناختی قابل ارزیابی
+          تکیه دارد.
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>ایرانشهر — دانشنامه تعاملی تمدن ساسانی</span>
+      <span>آخرین بازنگری محتوایی: ۲۰۲۶</span>
+    </div>
+  </footer>
+
+  <!-- King details -->
+  <dialog class="king-dialog" id="kingDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <span id="dialogPosition">جزئیات فرمانروا</span>
+      <button class="dialog-close" id="dialogClose"
+              type="button" aria-label="بستن پنجره">×</button>
+    </div>
+
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    /*
+     * داده‌ها مستقل از رابط نگهداری شده‌اند.
+     * در نسخه چندصفحه‌ای می‌توان این آرایه را به kings.json منتقل کرد.
+     *
+     * type:
+     * king     = شاه دودمانی
+     * claimant = مدعی یا فرمانروای رقیب
+     * queen    = ملکه فرمانروا
+     */
+
+    const kings = [
+      {
+        name: "اردشیر یکم بابکان",
+        reign: "۲۲۴–۲۴۰/۲۴۲",
+        type: "king",
+        role: "بنیان‌گذار شاهنشاهی",
+        summary: "فرمانروای فارس که با شکست اردوان در هرمزدگان، پایه‌های دولت ساسانی و مفهوم سیاسی ایرانشهر را استوار کرد.",
+        events: [
+          "شکست اردوان در نبرد هرمزدگان در ۲۲۴ میلادی.",
+          "تصرف تیسفون و گسترش قدرت بر بخش بزرگی از قلمرو اشکانی.",
+          "رواج عنوان شاهنشاه ایران و تصویر آتشدان بر سکه‌ها.",
+          "ساخت اردشیرخُرّه، قلعه‌دختر و کاخ فیروزآباد."
+        ],
+        caution: "آغاز هم‌فرمانی شاپور و پایان دقیق سلطنت اردشیر در گاه‌شماری‌های مختلف یکسان نیست."
+      },
+      {
+        name: "شاپور یکم",
+        reign: "۲۴۰/۲۴۲–۲۷۰/۲۷۲",
+        type: "king",
+        role: "گسترش‌دهنده شاهنشاهی",
+        summary: "از مهم‌ترین شاهان آغازین ساسانی که دولت را به قدرتی بین‌المللی تبدیل کرد و سه امپراتور روم را درگیر جنگ‌های خود ساخت.",
+        events: [
+          "اسارت والرین، امپراتور روم، در سال ۲۶۰.",
+          "ثبت قلمرو و پیروزی‌ها در کتیبه سه‌زبانه کعبه زرتشت.",
+          "بنیاد یا توسعه بیشاپور و گندی‌شاپور.",
+          "مدارای اولیه با مانی و فعالیت جوامع مسیحی تبعیدی."
+        ],
+        caution: "برخلاف روایت‌های ساده‌شده، سازمان زرتشتی به‌عنوان یک نهاد یکپارچه دولتی احتمالاً در این دوره هنوز کامل نشده بود."
+      },
+      {
+        name: "هرمزد یکم",
+        reign: "۲۷۰–۲۷۱",
+        type: "king",
+        role: "شاه کوتاه‌مدت",
+        summary: "پسر شاپور یکم که حدود یک سال حکومت کرد و فرصت اندکی برای ایجاد سیاستی مستقل داشت.",
+        events: [
+          "ادامه ساختار سیاسی دوره شاپور یکم.",
+          "شناخته‌شدن عمدتاً از طریق کتیبه‌ها و سکه‌ها."
+        ]
+      },
+      {
+        name: "بهرام یکم",
+        reign: "۲۷۱–۲۷۴",
+        type: "king",
+        role: "شاه سده سوم",
+        summary: "در دوره او جایگاه کرتیر، روحانی زرتشتی، تقویت شد و فعالیت آزادانه مانویان پایان یافت.",
+        events: [
+          "افزایش نفوذ کرتیر در دربار.",
+          "بازداشت و مرگ یا اعدام مانی.",
+          "ایجاد نقش‌برجسته تاج‌گذاری در بیشاپور."
+        ]
+      },
+      {
+        name: "بهرام دوم",
+        reign: "۲۷۴–۲۹۳",
+        type: "king",
+        role: "شاه و حامی هنر درباری",
+        summary: "فرمانروایی نسبتاً طولانی که با شورش‌های داخلی، نفوذ کرتیر و حمله کاروس، امپراتور روم، روبه‌رو شد.",
+        events: [
+          "حمله کاروس و پیشروی رومیان تا تیسفون در ۲۸۳.",
+          "درگیری با هرمزد کوشانشاه.",
+          "ساخت چندین نقش‌برجسته خانوادگی و درباری در فارس."
+        ]
+      },
+      {
+        name: "بهرام سوم",
+        reign: "۲۹۳",
+        type: "king",
+        role: "شاه چندماهه",
+        summary: "پسر بهرام دوم که با حمایت گروهی از بزرگان به تخت نشست، اما در برابر نرسه دوام نیاورد.",
+        events: [
+          "بحران جانشینی پس از مرگ بهرام دوم.",
+          "کناررفتن پس از حرکت نرسه به سوی پایتخت."
+        ]
+      },
+      {
+        name: "نرسه",
+        reign: "۲۹۳–۳۰۲/۳۰۳",
+        type: "king",
+        role: "شاه و صاحب کتیبه پایکولی",
+        summary: "پسر شاپور یکم که با حمایت گروهی از اشراف به تخت رسید؛ کتیبه پایکولی از مهم‌ترین اسناد سلطنت اوست.",
+        events: [
+          "شرح بحران جانشینی در کتیبه پایکولی.",
+          "جنگ با گالریوس و شکست از روم.",
+          "پیمان ۲۹۸/۲۹۹ و واگذاری امتیازات مرزی."
+        ]
+      },
+      {
+        name: "هرمزد دوم",
+        reign: "۳۰۲/۳۰۳–۳۰۹",
+        type: "king",
+        role: "شاه دوره گذار",
+        summary: "دوره او با مسائل مرزهای جنوبی و شرقی و بحرانی سخت بر سر جانشینی پایان یافت.",
+        events: [
+          "درگیری‌های مرزی که جزئیات آن‌ها در منابع متأخر متفاوت است.",
+          "دخالت گسترده بزرگان در جانشینی پس از مرگ او."
+        ]
+      },
+      {
+        name: "آذرنرسه",
+        reign: "۳۰۹",
+        type: "claimant",
+        role: "فرمانروای کوتاه‌مدت",
+        summary: "پسر هرمزد دوم که پس از مدتی بسیار کوتاه به دست بزرگان کنار گذاشته یا کشته شد.",
+        events: [
+          "تلاش برای جانشینی هرمزد دوم.",
+          "کناررفتن سریع در جریان مداخله اشراف."
+        ],
+        caution: "انتساب برخی سکه‌ها و جزئیات سلطنت او محل اختلاف است."
+      },
+      {
+        name: "شاپور دوم",
+        reign: "۳۰۹–۳۷۹",
+        type: "king",
+        role: "دارنده طولانی‌ترین سلطنت",
+        summary: "در طول هفت دهه سلطنت، اقتدار دولت را بازسازی کرد و در جبهه‌های روم، قفقاز، عربستان و شرق جنگید.",
+        events: [
+          "جنگ‌های طولانی با روم و تصرف آمیدا.",
+          "شکست لشکرکشی ژولیانوس و پیمان ۳۶۳.",
+          "تقویت مرزهای جنوبی و شرقی.",
+          "آزار دوره‌ای مسیحیان در زمینه جنگ با روم."
+        ],
+        caution: "داستان تاج‌گذاری او پیش از تولد در پژوهش جدید افسانه‌ای دانسته می‌شود."
+      },
+      {
+        name: "اردشیر دوم",
+        reign: "۳۷۹–۳۸۳",
+        type: "king",
+        role: "جانشین شاپور دوم",
+        summary: "سلطنت کوتاه او زیر تأثیر قدرت اشراف و مسئله مشروعیت جانشینی قرار داشت.",
+        events: [
+          "دوره‌ای آرام‌تر نسبت به جنگ‌های شاپور دوم.",
+          "نقش‌برجسته معروف در طاق‌بستان."
+        ]
+      },
+      {
+        name: "شاپور سوم",
+        reign: "۳۸۳–۳۸۸",
+        type: "king",
+        role: "شاه دوره مصالحه",
+        summary: "دوره او با توافق ایران و روم درباره تقسیم حوزه نفوذ در ارمنستان شناخته می‌شود.",
+        events: [
+          "توافق با روم درباره ارمنستان، معمولاً مرتبط با حدود ۳۸۷.",
+          "نقش‌برجسته مشترک شاپور دوم و سوم در طاق‌بستان."
+        ]
+      },
+      {
+        name: "بهرام چهارم",
+        reign: "۳۸۸–۳۹۹",
+        type: "king",
+        role: "شاه پایان سده چهارم",
+        summary: "در دوران او اداره مرزها و نقش فرماندهان منطقه‌ای اهمیت بیشتری یافت.",
+        events: [
+          "تداوم فشارها در مرزهای شرقی.",
+          "منظم‌ترشدن نشانه‌های ضرابخانه بر سکه‌های ساسانی."
+        ]
+      },
+      {
+        name: "یزدگرد یکم",
+        reign: "۳۹۹–۴۲۰",
+        type: "king",
+        role: "شاه سیاست همزیستی",
+        summary: "برای محدودکردن قدرت برخی اشراف و روحانیان، سیاستی نسبتاً مداراگرانه در قبال جوامع مسیحی و یهودی اتخاذ کرد.",
+        events: [
+          "برگزاری شورای کلیسایی تیسفون در ۴۱۰.",
+          "روابط نسبتاً آرام با روم در بخش بزرگی از سلطنت.",
+          "تقویت سازمان داخلی کلیسای ایران."
+        ]
+      },
+      {
+        name: "بهرام پنجم گور",
+        reign: "۴۲۰–۴۳۸/۴۳۹",
+        type: "king",
+        role: "شاه تاریخی و ادبی",
+        summary: "در تاریخ سیاسی با جنگ‌های روم و شرق و در سنت ادبی با شکار، موسیقی و داستان‌های عاشقانه شناخته می‌شود.",
+        events: [
+          "تثبیت سلطنت پس از بحران جانشینی.",
+          "درگیری با روم و قدرت‌های شرقی.",
+          "ماندگاری گسترده شخصیت او در شاهنامه و ادبیات فارسی."
+        ]
+      },
+      {
+        name: "یزدگرد دوم",
+        reign: "۴۳۸/۴۳۹–۴۵۷",
+        type: "king",
+        role: "شاه جبهه‌های شرق و قفقاز",
+        summary: "بخش مهمی از حکومتش به جنگ با قدرت‌های شرقی و تلاش برای تحکیم نفوذ در قفقاز گذشت.",
+        events: [
+          "جنگ با کیداریان و دیگر قدرت‌های شرقی.",
+          "نبرد آوارایر در ارمنستان در ۴۵۱.",
+          "پیوند سیاست دینی با امنیت مناطق مرزی."
+        ]
+      },
+      {
+        name: "هرمزد سوم",
+        reign: "۴۵۷–۴۵۹",
+        type: "king",
+        role: "شاه بحران جانشینی",
+        summary: "پس از مرگ یزدگرد دوم با برادرش پیروز وارد جنگ داخلی شد و سرانجام شکست خورد.",
+        events: [
+          "رقابت دودمانی با پیروز.",
+          "آشکارشدن نقش اشراف و قدرت‌های خارجی در تعیین شاه."
+        ]
+      },
+      {
+        name: "پیروز یکم",
+        reign: "۴۵۹–۴۸۴",
+        type: "king",
+        role: "شاه جنگ‌های هپتالی",
+        summary: "بخش بزرگی از سلطنتش در جنگ با هپتالیان گذشت و سرانجام با سپاه خود در نبردی فاجعه‌بار کشته شد.",
+        events: [
+          "چند لشکرکشی علیه هپتالیان.",
+          "پرداخت غرامت و فشار بر خزانه.",
+          "کشته‌شدن در نبرد سال ۴۸۴."
+        ]
+      },
+      {
+        name: "بلاش",
+        reign: "۴۸۴–۴۸۸",
+        type: "king",
+        role: "شاه دوره بازسازی",
+        summary: "پس از شکست پیروز با خزانه ضعیف، نفوذ اشراف و بحران مرزهای شرقی روبه‌رو شد.",
+        events: [
+          "تلاش برای بازسازی نظم سیاسی.",
+          "توافق نوارساک و پذیرش آزادی دینی ارمنیان در ۴۸۴."
+        ]
+      },
+      {
+        name: "قباد یکم",
+        reign: "۴۸۸–۴۹۶ و ۴۹۹–۵۳۱",
+        type: "king",
+        role: "شاه اصلاح‌گر",
+        summary: "یکی از تأثیرگذارترین شاهان میانه ساسانی که پس از خلع و بازگشت، پایه اصلاحات مالی و نظامی بعدی را فراهم کرد.",
+        events: [
+          "خلع از سلطنت و بازگشت با پشتیبانی هپتالیان.",
+          "ارتباط پیچیده با جنبش منسوب به مزدک.",
+          "آغاز مساحی زمین و اصلاحات مالی.",
+          "جنگ‌های گسترده با بیزانس."
+        ],
+        caution: "ماهیت جنبش مزدکی و میزان حمایت قباد از آن در پژوهش جدید مورد بحث است."
+      },
+      {
+        name: "جاماسب",
+        reign: "۴۹۶–۴۹۹",
+        type: "claimant",
+        role: "شاه در دوره خلع قباد",
+        summary: "پس از برکناری قباد به سلطنت رسید، اما با بازگشت او از حمایت سیاسی کافی برخوردار نبود.",
+        events: [
+          "سلطنت با پشتیبانی بخشی از بزرگان.",
+          "کناره‌گیری یا برکناری پس از بازگشت قباد."
+        ]
+      },
+      {
+        name: "خسرو یکم انوشیروان",
+        reign: "۵۳۱–۵۷۹",
+        type: "king",
+        role: "شاه اصلاحات اداری",
+        summary: "یکی از مشهورترین شاهان ساسانی که اصلاحات مالی، اداری و نظامی دوره قباد را تکمیل کرد.",
+        events: [
+          "تکمیل مساحی زمین و اصلاح مالیات.",
+          "تقسیم فرماندهی نظامی میان چهار سپهبد.",
+          "جنگ و صلح‌های متعدد با بیزانس.",
+          "اتحاد با ترکان و فروپاشی قدرت هپتالیان."
+        ],
+        caution: "روایت‌های مربوط به دانشگاه گندی‌شاپور و انتقال مستقیم همه علوم یونانی به آن غالباً متأخر و نیازمند احتیاط‌اند."
+      },
+      {
+        name: "هرمزد چهارم",
+        reign: "۵۷۹–۵۹۰",
+        type: "king",
+        role: "شاه درگیر با نخبگان",
+        summary: "سیاست سخت‌گیرانه او در قبال بخشی از اشراف و فرماندهان به شورش بهرام چوبین و سقوطش انجامید.",
+        events: [
+          "ادامه جنگ با بیزانس و ترکان.",
+          "درگیری با اشراف و موبدان.",
+          "شورش بهرام چوبین و برکناری شاه."
+        ]
+      },
+      {
+        name: "خسرو دوم پرویز",
+        reign: "۵۹۰–۶۲۸",
+        type: "king",
+        role: "شاه اوج و بحران",
+        summary: "پس از بازگشت با کمک بیزانس، قلمرو ساسانی را به بیشترین وسعت رساند؛ اما جنگ طولانی سرانجام دولت را فرسوده کرد.",
+        events: [
+          "شکست بهرام چوبین با کمک امپراتور موریس.",
+          "فتح سوریه، فلسطین، مصر و بخش‌هایی از آناتولی.",
+          "ضدحمله هراکلیوس از سال ۶۲۲.",
+          "شکست در نزدیکی نینوا و برکناری در ۶۲۸."
+        ]
+      },
+      {
+        name: "بهرام ششم چوبین",
+        reign: "۵۹۰–۵۹۱",
+        type: "claimant",
+        role: "فرمانده مدعی شاهنشاهی",
+        summary: "فرمانده‌ای از خاندان مهران که مشروعیت انحصاری دودمان ساسان را به چالش کشید.",
+        events: [
+          "پیروزی‌های نظامی در شرق.",
+          "شورش علیه هرمزد چهارم.",
+          "تصرف تاج‌وتخت و شکست از نیروهای خسرو دوم و بیزانس."
+        ]
+      },
+      {
+        name: "قباد دوم شیرویه",
+        reign: "۶۲۸",
+        type: "king",
+        role: "شاه آغاز بحران نهایی",
+        summary: "پدرش خسرو دوم را برکنار کرد، با بیزانس صلح نمود و با کشتار شاهزادگان بحران جانشینی را تشدید کرد.",
+        events: [
+          "اعدام خسرو دوم.",
+          "صلح با هراکلیوس و بازگرداندن سرزمین‌های فتح‌شده.",
+          "کشتار بسیاری از اعضای مرد خاندان سلطنتی.",
+          "مرگ پس از چند ماه، احتمالاً در جریان همه‌گیری."
+        ]
+      },
+      {
+        name: "اردشیر سوم",
+        reign: "۶۲۸–۶۳۰",
+        type: "king",
+        role: "شاه خردسال",
+        summary: "کودکی که در دوره تسلط فرماندهان و خاندان‌های بزرگ بر سیاست به تخت نشست.",
+        events: [
+          "اداره حکومت به دست بزرگان و درباریان.",
+          "برکناری و کشته‌شدن به دست شهروراز."
+        ]
+      },
+      {
+        name: "شهروراز",
+        reign: "۶۳۰",
+        type: "claimant",
+        role: "فرمانده و شاه کوتاه‌مدت",
+        summary: "فرمانده بزرگ جنگ‌های خسرو دوم که اردشیر سوم را برکنار کرد، اما سلطنتش تنها چند هفته دوام آورد.",
+        events: [
+          "فرماندهی فتوحات ساسانی در غرب.",
+          "تصرف تیسفون و تاج‌گذاری.",
+          "کشته‌شدن اندکی پس از دستیابی به قدرت."
+        ]
+      },
+      {
+        name: "بوران‌دخت",
+        reign: "۶۳۰–۶۳۲، با وقفه",
+        type: "queen",
+        role: "ملکه فرمانروا",
+        summary: "دختر خسرو دوم که در دوره آشوب به تخت رسید و برای احیای نظم، عدالت مالی و صلح خارجی تلاش کرد.",
+        events: [
+          "حفظ و تأیید صلح با بیزانس.",
+          "تلاش برای بازسازی اقتدار و نظام مالی.",
+          "ضرب سکه با تصویر و عنوان سلطنتی خود."
+        ],
+        caution: "ترتیب و طول دو دوره احتمالی سلطنت بوران در منابع یکسان نیست."
+      },
+      {
+        name: "آزرمی‌دخت",
+        reign: "۶۳۰/۶۳۱",
+        type: "queen",
+        role: "ملکه فرمانروا",
+        summary: "دختر دیگر خسرو دوم که در میانه رقابت خاندان‌های بزرگ برای مدت کوتاهی حکومت کرد.",
+        events: [
+          "مقاومت در برابر تلاش فرخ‌هرمز برای تصاحب قدرت.",
+          "درگیری با نیروهای خاندان اسپهبدان.",
+          "برکناری و کشته‌شدن در ادامه جنگ داخلی."
+        ]
+      },
+      {
+        name: "هرمزد ششم",
+        reign: "حدود ۶۳۰–۶۳۲",
+        type: "claimant",
+        role: "مدعی منطقه‌ای",
+        summary: "یکی از چند مدعی سال‌های آشوب که اقتدار او احتمالاً محدود به بخشی از قلمرو بود.",
+        events: [
+          "ضرب سکه در محدوده‌ای محدود.",
+          "هم‌زمانی احتمالی با چند فرمانروای رقیب."
+        ],
+        caution: "تاریخ، قلمرو و جایگاه دقیق او عمدتاً از شواهد سکه‌شناختی بازسازی می‌شود."
+      },
+      {
+        name: "خسرو سوم",
+        reign: "حدود ۶۳۰–۶۳۱",
+        type: "claimant",
+        role: "مدعی تاج‌وتخت",
+        summary: "یکی از مدعیان پس از قباد دوم که نفوذش پایدار و سراسری نبود.",
+        events: [
+          "ظهور در جریان فروپاشی اقتدار مرکزی.",
+          "سلطنت بسیار کوتاه و احتمالاً منطقه‌ای."
+        ],
+        caution: "ترتیب او در گاه‌نگاری متأخر ساسانی قطعی نیست."
+      },
+      {
+        name: "یزدگرد سوم",
+        reign: "۶۳۲–۶۵۱",
+        type: "king",
+        role: "واپسین شاه ساسانی",
+        summary: "در جوانی به سلطنت رسید، اما دولت از جنگ با بیزانس و بحران جانشینی به‌شدت فرسوده شده بود.",
+        events: [
+          "تلاش برای بازسازی وحدت سیاسی.",
+          "شکست‌های قادسیه و نهاوند و سقوط تیسفون.",
+          "عقب‌نشینی تدریجی به نواحی شرقی.",
+          "کشته‌شدن در نزدیکی مرو در ۶۵۱."
+        ],
+        caution: "پایان دولت ساسانی یک فرایند منطقه‌ای بود؛ ساختارهای اداری و سکه‌ای آن در برخی نواحی پس از ۶۵۱ نیز ادامه یافتند."
+      }
+    ];
+
+    const typeLabels = {
+      king: "شاه دودمانی",
+      claimant: "مدعی یا رقیب",
+      queen: "ملکه فرمانروا"
+    };
+
+    const kingList = document.getElementById("kingList");
+    const searchInput = document.getElementById("kingSearch");
+    const filterSelect = document.getElementById("kingFilter");
+    const resultsCount = document.getElementById("resultsCount");
+    const dialog = document.getElementById("kingDialog");
+    const dialogBody = document.getElementById("dialogBody");
+    const dialogPosition = document.getElementById("dialogPosition");
+    const dialogClose = document.getElementById("dialogClose");
+
+    function normalizePersian(value = "") {
+      return value
+        .trim()
+        .toLowerCase()
+        .replaceAll("ي", "ی")
+        .replaceAll("ك", "ک")
+        .replace(/\u200c/g, " ")
+        .replace(/\s+/g, " ");
+    }
+
+    function renderKings() {
+      const query = normalizePersian(searchInput.value);
+      const selectedType = filterSelect.value;
+
+      const filtered = kings.filter((king) => {
+        const searchable = normalizePersian(
+          `${king.name} ${king.role} ${king.reign} ${king.summary}`
+        );
+
+        const matchesSearch = !query || searchable.includes(query);
+        const matchesType =
+          selectedType === "all" || king.type === selectedType;
+
+        return matchesSearch && matchesType;
+      });
+
+      resultsCount.textContent = `${filtered.length} نتیجه`;
+      kingList.innerHTML = "";
+
+      if (!filtered.length) {
+        kingList.innerHTML = `
+          <div class="empty-state">
+            نتیجه‌ای برای این جست‌وجو پیدا نشد.
+          </div>
+        `;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach((king) => {
+        const originalIndex = kings.indexOf(king);
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "king-card";
+        button.dataset.index = originalIndex;
+        button.setAttribute(
+          "aria-label",
+          `مشاهده جزئیات ${king.name}، ${king.reign}`
+        );
+
+        button.innerHTML = `
+          <span class="king-card-top">
+            <span class="king-index">
+              ${String(originalIndex + 1).padStart(2, "0")}
+            </span>
+            <span class="badge ${king.type}">
+              ${typeLabels[king.type]}
+            </span>
+          </span>
+
+          <h3>${king.name}</h3>
+          <span class="king-reign">${king.reign}</span>
+          <p>${king.summary}</p>
+          <span class="king-more">مطالعه جزئیات ←</span>
+        `;
+
+        button.addEventListener("click", () => openKing(originalIndex));
+        fragment.appendChild(button);
+      });
+
+      kingList.appendChild(fragment);
+    }
+
+    function openKing(index) {
+      const king = kings[index];
+
+      dialogPosition.textContent =
+        `${String(index + 1).padStart(2, "0")} از ${kings.length}`;
+
+      dialogBody.innerHTML = `
+        <span class="badge ${king.type}">
+          ${typeLabels[king.type]}
+        </span>
+
+        <h2 id="dialogTitle">${king.name}</h2>
+        <div class="dialog-reign">${king.reign} · ${king.role}</div>
+
+        <p class="dialog-summary">${king.summary}</p>
+
+        <section class="detail-block">
+          <h3>رویدادهای مهم</h3>
+          <ul>
+            ${king.events.map(event => `<li>${event}</li>`).join("")}
+          </ul>
+        </section>
+
+        ${
+          king.caution
+            ? `
+              <section class="detail-block">
+                <h3>ملاحظه پژوهشی</h3>
+                <p>${king.caution}</p>
+              </section>
+            `
+            : ""
+        }
+      `;
+
+      dialog.showModal();
+      document.body.classList.add("dialog-open");
+    }
+
+    dialogClose.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      const rect = dialog.getBoundingClientRect();
+      const outside =
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom;
+
+      if (outside) dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("dialog-open");
+    });
+
+    searchInput.addEventListener("input", renderKings);
+    filterSelect.addEventListener("change", renderKings);
+
+    /* Mobile navigation */
+    const menuButton = document.getElementById("menuButton");
+    const siteNav = document.getElementById("siteNav");
+
+    function closeMenu() {
+      siteNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+      document.body.classList.remove("menu-open");
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+      document.body.classList.toggle("menu-open", isOpen);
+    });
+
+    siteNav.addEventListener("click", (event) => {
+      if (event.target.matches("a")) closeMenu();
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1050) closeMenu();
+    });
+
+    /* Theme */
+    const themeButton = document.getElementById("themeButton");
+    const savedTheme = localStorage.getItem("sasanian-theme");
+
+    if (savedTheme === "light") {
+      document.body.classList.add("light");
+      themeButton.textContent = "☾";
+    }
+
+    themeButton.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeButton.textContent = isLight ? "☾" : "☀";
+      localStorage.setItem(
+        "sasanian-theme",
+        isLight ? "light" : "dark"
+      );
+    });
+
+    /* Reading progress */
+    const progress = document.getElementById("progress");
+
+    function updateProgress() {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const percentage = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+      progress.style.width = `${Math.min(100, percentage)}%`;
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    /* Active navigation */
+    const navLinks = [...siteNav.querySelectorAll("a")];
+    const observedSections = navLinks
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!visible) return;
+
+        navLinks.forEach(link => {
+          const active =
+            link.getAttribute("href") === `#${visible.target.id}`;
+
+          link.classList.toggle("active", active);
+
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: [0, .1, .3, .6]
+      }
+    );
+
+    observedSections.forEach(section => sectionObserver.observe(section));
+
+    renderKings();
+    updateProgress();
+  </script>
+</body>
+</html>
